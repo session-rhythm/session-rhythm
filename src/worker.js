@@ -185,7 +185,10 @@ async function rhythm(request, env) {
   let res = await fetch(`${HEVY_API}/workouts?page=1&pageSize=${PAGE_SIZE}`, { headers: reqHeaders });
   if (res.status === 400) res = await fetch(`${HEVY_API}/workouts?page=0&pageSize=${PAGE_SIZE}`, { headers: reqHeaders });
   if (res.status === 401) return json({ error: "expired" }, 401);
-  if (!res.ok) return json({ error: "upstream", status: res.status }, 502);
+  if (!res.ok) {
+    const detail = (await res.text().catch(() => "")).slice(0, 200);
+    return json({ error: "upstream", status: res.status, detail }, 502);
+  }
 
   const data = await res.json();
   const workouts = (data.workouts || []).filter((w) => w && w.start_time);
