@@ -16,7 +16,7 @@ const HEVY_API = "https://api.hevyapp.com/v1";
 const SCOPE = "read-workout";
 const SESSION_COOKIE = "sr_session";
 const STATE_COOKIE = "sr_state";
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 10;
 
 const enc = new TextEncoder();
 
@@ -181,9 +181,9 @@ async function rhythm(request, env) {
     setCookie = cookie(SESSION_COOKIE, await seal(env.SESSION_SECRET, session), 3600);
   }
 
-  const res = await fetch(`${HEVY_API}/workouts?page=1&pageSize=${PAGE_SIZE}`, {
-    headers: { Authorization: `Bearer ${session.access_token}`, accept: "application/json" },
-  });
+  const reqHeaders = { Authorization: `Bearer ${session.access_token}`, accept: "application/json" };
+  let res = await fetch(`${HEVY_API}/workouts?page=1&pageSize=${PAGE_SIZE}`, { headers: reqHeaders });
+  if (res.status === 400) res = await fetch(`${HEVY_API}/workouts?page=0&pageSize=${PAGE_SIZE}`, { headers: reqHeaders });
   if (res.status === 401) return json({ error: "expired" }, 401);
   if (!res.ok) return json({ error: "upstream", status: res.status }, 502);
 
