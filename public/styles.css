@@ -73,6 +73,7 @@ tr.now td:first-child::after { content: " this"; font-size: 11px; letter-spacing
 .notice { border-left: 3px solid var(--ink); padding: 8px 0 8px 14px; color: var(--muted); font-size: 15px; }
 .loading { color: var(--muted); padding: 60px 0; }
 .error { border: 1px solid var(--ink); padding: 18px; }
+.error.empty { border-style: dashed; }
 
 .foot { border-top: 1px solid var(--line); margin-top: 64px; padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
 .foot p { margin: 4px 0; }

@@ -114,6 +114,27 @@ async function loadLive() {
   }
   if (!res.ok) throw new Error(`The API answered ${res.status}.`);
   const data = await res.json();
+  if (data.error === "expired" || data.error === "not_connected") {
+    $("mode-badge").textContent = "Not connected";
+    $("foot-source").textContent = "Read-only. Nothing is stored.";
+    hide($("loading"));
+    show($("consent"));
+    return;
+  }
+  if (data.error === "no_workouts") {
+    $("mode-badge").textContent = "Live";
+    $("mode-badge").classList.add("live");
+    $("disconnect").hidden = false;
+    $("foot-source").textContent = "Read-only. Your workouts are summarised in this response and not stored.";
+    const box = $("error");
+    box.classList.add("empty");
+    box.textContent =
+      "Connected to Hevy. This account has no workouts yet, so there is nothing to compare. Log a workout in Hevy, then reload this page.";
+    show(box);
+    hide($("loading"));
+    return;
+  }
+  if (data.error) throw new Error(data.error);
   render(data.summary, { sessions: data.sessions });
   $("mode-badge").textContent = "Live";
   $("mode-badge").classList.add("live");
