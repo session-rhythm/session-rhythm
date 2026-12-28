@@ -1,0 +1,12 @@
+{
+  "name": "session-rhythm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Session Rhythm — compare your latest Hevy workout with your own earlier sessions.",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test test/calc.test.mjs",
+    "deploy": "wrangler deploy"
+  }
+}

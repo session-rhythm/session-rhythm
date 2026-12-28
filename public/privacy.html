@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Session Rhythm — privacy</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="mark" href="/">Session&nbsp;Rhythm</a>
+      <div class="bar-right"><span class="badge">Privacy</span></div>
+    </div>
+  </header>
+  <main class="wrap" style="max-width:760px">
+    <h1 style="font-size:38px">Privacy notice</h1>
+    <p class="lede">Session Rhythm reads your own Hevy workouts, compares the latest one with your earlier
+      sessions of the same kind, and shows you the result. This page says exactly what happens to the data.</p>
+
+    <h2>What is read</h2>
+    <p>With your permission, the Hevy API returns your 20 most recent workouts using the <code>read-workout</code>
+      scope. That is the only permission the app asks for. It cannot create, edit or delete anything in your
+      account, and it never asks for your Hevy password.</p>
+
+    <h2>What is done with it</h2>
+    <p>The app calculates four things per workout: logged time, number of working sets (warmups excluded),
+      volume in kilograms, and how the latest session compares with the median of earlier sessions of the
+      same kind. The calculation runs on the server for the length of that one request and the result is
+      sent back to your browser. Nothing else is derived from your workouts.</p>
+
+    <h2>What is kept</h2>
+    <p>No workout records are stored. There is no database, no analytics, no advertising and no background
+      sync. Your Hevy access and refresh tokens live only in an encrypted, HttpOnly cookie in your own
+      browser, and they expire within the hour. Disconnect in the app clears that cookie immediately.
+      Hevy's access token stops working when it expires or when you revoke the app in Hevy.</p>
+
+    <h2>Who processes it</h2>
+    <p>The app is hosted on Cloudflare Workers. Cloudflare carries the request, including the OAuth callback
+      and the API call, and may process traffic in data centres outside Switzerland and the European Union.
+      Cloudflare acts as a processor under its self-serve data processing addendum; it does not receive your
+      data for any purpose of its own. Hevy (Hevy Studios, S.L., Spain) is the source of the data and applies
+      its own terms to the API.</p>
+
+    <h2>What is not done</h2>
+    <p>Your data is not used to train or improve any AI model, is not combined with other users' data, is not
+      used for benchmarking, advertising or profiling, and is never sold or shared with another user. There
+      are no leaderboards and no cross-account comparisons.</p>
+
+    <h2>Your choices</h2>
+    <p>You can decline at the consent screen and still use the demo, which runs on invented workouts. You can
+      disconnect at any time in the app, or revoke access from your Hevy account. Because no workout records
+      are stored, there is nothing to delete beyond the cookie in your browser.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this notice, or a request connected to your data: <span id="contact">[contact address
+      to be added by the owner before live mode is enabled]</span>.</p>
+
+    <p class="fine">This notice describes the app as built. It is not legal advice, and the person entering
+      the competition remains the controller of any data processed through their deployment.</p>
+  </main>
+  <footer class="foot">
+    <div class="wrap"><p><a class="link" href="/">Back to the app</a></p></div>
+  </footer>
+</body>
+</html>

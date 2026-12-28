@@ -1,0 +1,17 @@
+name = "session-rhythm"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Static files. The Worker handles /oauth/* and /api/*, everything else is served as-is.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+# Live mode stays off until the owner has approved the privacy notice and the
+# Hevy app exists. Flip to "true" only after both are true.
+LIVE_ENABLED = "false"
+PRIVACY_NOTICE_URL = ""
+
+# Secrets are set with `wrangler secret put`, never committed:
+#   CLIENT_ID, CLIENT_SECRET, SESSION_SECRET

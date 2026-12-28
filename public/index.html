@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Session Rhythm — how this workout compares with your own</title>
+  <meta name="description" content="Session Rhythm compares your latest Hevy workout with your own earlier sessions: logged time, working sets and volume. Read-only." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="mark" href="/">Session&nbsp;Rhythm</a>
+      <div class="bar-right">
+        <span id="mode-badge" class="badge">Demo</span>
+        <button id="disconnect" class="link" hidden>Disconnect</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Consent gate: shown before any live authorization. -->
+    <section id="consent" class="consent" hidden>
+      <h1>Compare this session with your own</h1>
+      <p class="lede">
+        Session Rhythm reads your 20 most recent workouts from Hevy and compares the newest one with your
+        earlier sessions of the same kind. That is the whole product.
+      </p>
+      <ul class="plain">
+        <li><strong>Read only.</strong> It never writes, edits or deletes anything in your Hevy account.</li>
+        <li><strong>Nothing stored.</strong> No database, no analytics, no background sync. Your workouts are read, summarised in the response, and discarded.</li>
+        <li><strong>Only you.</strong> No comparison between accounts, no leaderboards, no sharing.</li>
+        <li><strong>Disconnect anytime.</strong> One button clears the session; access ends when the token expires.</li>
+      </ul>
+      <p class="fine">By continuing you ask Hevy to give this app read-only access to your workouts. You can revoke it in Hevy at any time.</p>
+      <p><a class="btn" id="connect" href="/oauth/start">Connect Hevy</a> <a class="link" id="demo-link" href="/?mode=demo">or look at the demo first</a></p>
+    </section>
+
+    <section id="app" hidden>
+      <p id="notice" class="notice" hidden></p>
+
+      <div class="hero">
+        <p class="eyebrow" id="session-date"></p>
+        <h1 id="session-title"></h1>
+        <p class="reading" id="reading"></p>
+      </div>
+
+      <section class="compare" aria-label="This session against your usual">
+        <article class="card">
+          <h2>Logged time</h2>
+          <p class="big" id="m-minutes">—</p>
+          <p class="delta" id="d-minutes"></p>
+          <p class="base" id="b-minutes"></p>
+        </article>
+        <article class="card">
+          <h2>Working sets</h2>
+          <p class="big" id="m-sets">—</p>
+          <p class="delta" id="d-sets"></p>
+          <p class="base" id="b-sets"></p>
+        </article>
+        <article class="card">
+          <h2>Volume</h2>
+          <p class="big" id="m-volume">—</p>
+          <p class="delta" id="d-volume"></p>
+          <p class="base" id="b-volume"></p>
+        </article>
+      </section>
+
+      <section class="strip" aria-label="Recent sessions of this kind">
+        <h2>Your rhythm on this session</h2>
+        <div class="bars" id="bars"></div>
+        <p class="legend"><span class="dot"></span> bar height is logged time; the last bar is this session</p>
+      </section>
+
+      <section class="table-wrap">
+        <h2>Sessions compared</h2>
+        <table id="table">
+          <thead><tr><th>Date</th><th>Session</th><th class="num">Time</th><th class="num">Sets</th><th class="num">Volume</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="fine" id="baseline-note"></p>
+      </section>
+    </section>
+
+    <section id="loading" class="loading">Reading your session…</section>
+    <section id="error" class="error" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p id="foot-source">Fictional demo data. Nothing here came from a real training account.</p>
+      <p><a class="link" href="/privacy.html">Privacy</a> · <a class="link" href="https://developers.hevy.com/terms">Hevy API terms</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
